@@ -1,0 +1,38 @@
+<div>
+  <div class="controls">
+    <input class="input" placeholder="Buscar (q)" [(ngModel)]="q" />
+    <select class="input" [(ngModel)]="currency">
+      <option value="">Moneda</option>
+      <option>USD</option>
+      <option>PEN</option>
+    </select>
+    <button class="btn" (click)="load()">Buscar</button>
+    <div style="flex:1"></div>
+    <div class="small">Total: {{total}}</div>
+  </div>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Ticket</th>
+        <th>Requester</th>
+        <th>Cost</th>
+        <th>Currency</th>
+        <th>Status</th>
+        <th>Created</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of tickets">
+        <td>{{t.ticketNumber}}</td>
+        <td>{{t.requesterName}}</td>
+        <td>{{t.estimatedCost | number:'1.2-2'}}</td>
+        <td>{{t.currency}}</td>
+        <td>{{t.status}}</td>
+        <td class="small">{{t.createdAt | date:'short'}}</td>
+        <td><button class="btn" (click)="remove(t.id)">Eliminar</button></td>
+      </tr>
+    </tbody>
+  </table>
+</div>

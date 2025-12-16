@@ -1,0 +1,21 @@
+<div>
+  <h3>Crear ticket</h3>
+  <div class="form-row">
+    <input class="input" placeholder="Ticket number" [(ngModel)]="model.ticketNumber" />
+    <input class="input" placeholder="Requester" [(ngModel)]="model.requesterName" />
+  </div>
+  <div class="form-row">
+    <input class="input" placeholder="Category" [(ngModel)]="model.category" />
+    <input class="input" type="number" placeholder="Estimated cost" [(ngModel)]="model.estimatedCost" />
+    <select class="input" [(ngModel)]="model.currency">
+      <option value="">Moneda</option>
+      <option>USD</option>
+      <option>PEN</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <input class="input" type="date" [(ngModel)]="model.dueDate" />
+    <div style="flex:1"></div>
+    <button class="btn" (click)="save()">Guardar</button>
+  </div>
+</div>
